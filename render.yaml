@@ -1,0 +1,46 @@
+# Render Blueprint for the OMSU-GUIDE API (backend/). The web client is on Vercel.
+# docs/DEPLOYMENT.md explains each step. Values marked "sync: false" are asked
+# for once, in the Render dashboard, when the Blueprint is first applied; they
+# are never stored in this file.
+services:
+  - type: web
+    name: omsu-guide-api
+    runtime: node
+    plan: free
+    # Closest Render region to the Philippines.
+    region: singapore
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Same as .nvmrc at the repository root.
+      - key: NODE_VERSION
+        value: "24"
+      # Render puts one proxy (Cloudflare) in front of the app, and Cloudflare
+      # names the visitor's address in this header. Request limits need both.
+      - key: TRUST_PROXY
+        value: "1"
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
+      - key: LOG_LEVEL
+        value: info
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      # The Vercel address, for example https://omsu-guide.vercel.app
+      - key: CORS_ORIGINS
+        sync: false
+      - key: WEB_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

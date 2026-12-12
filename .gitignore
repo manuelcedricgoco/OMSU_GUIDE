@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Builds and coverage
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment files (secrets never go in git)
+.env
+.env.*
+!.env.example
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Tool state
+.vercel/
+supabase/.temp/
+supabase/.branches/
+.claude/

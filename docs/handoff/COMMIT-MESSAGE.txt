@@ -1,0 +1,57 @@
+Build OMSU-GUIDE: academic program and curriculum guide for OMSU Mamburao
+
+First version of the system described in SRS v1.0 (modules MOD-001 to
+MOD-011, plus Part XV items 1, 2, 3, 7, 8 and 10).
+
+Public site (frontend/, React 19 + Vite 8 + Tailwind 4, for Vercel)
+- Programs, curriculum viewer by year and term with prerequisites and
+  plain-language descriptions, subjects, compare, interest check, careers,
+  departments, directory, FAQ, glossary, announcements, search, feedback,
+  about and privacy
+- English and Tagalog for the whole site and portal
+- Offline reading of pages opened before (service worker) and a printable
+  personal program guide of up to four programs
+- "The server is waking up" notice when the API is slow to answer
+  (Render free plan)
+- Header stays at the top while scrolling; on phones and tablets the
+  menu opens as a sidebar that slides in from the right
+
+Staff portal (/staff)
+- Roles: department representative, content administrator, system
+  administrator
+- Programs, subjects, careers and curricula (editor, requisites, versions)
+  through one review workflow: Draft, Submitted, Under review, Approved,
+  Published, or returned with notes; nobody approves their own work
+- Document upload and verification, public information, departments,
+  interest check setup, visitor reports, staff accounts, site settings,
+  sample content and the audit log
+- Confirm dialogs, "Forgot password" by email (Resend, one-time link
+  valid for 1 hour)
+- Optional AI with Google Gemini: answers from published information for
+  visitors 18 or older (off until a system administrator turns it on), and
+  reading a curriculum file into a draft that staff check subject by subject
+- Staff guide in English and Tagalog at /staff/guide, by role, printable
+- Same sticky header and sliding sidebar menu on smaller screens
+
+API (backend/, Node + Express 5, REST at /api/v1, for Render)
+- Public reads with the publishable key under Row Level Security; staff
+  routes check the token, account and role before using the secret key
+- zod validation, one error format, request limits, helmet, CORS
+- Read-only checks: check:database, check:email, check:ai
+
+Database (supabase/, Postgres 17)
+- 13 migrations: schema, RLS, storage, triggers that lock published
+  records and curricula, workflow functions (wf_*), audit trail,
+  assistant knowledge, curriculum extractions
+- Sample data flagged is_sample (BEEd, BSBA-FM, BSBA-OM, BSIT, and a
+  BSEd-ENG draft), with a script that removes it
+- SQL tests run in rolled-back transactions, and a public access check
+
+Deployment and docs
+- render.yaml (Render Blueprint for the API), frontend/vercel.json
+- README, docs/SETUP, DEPLOYMENT, ARCHITECTURE (with ERD), API, TESTING,
+  VISITOR-GUIDE, BUILD-PLAN; root scripts check:database, check:access,
+  check:email, check:ai
+
+Tests: backend 204, frontend 205, SQL 37 + 56 + 19, all passing;
+340 database reads; public access closed; npm audit 0 vulnerabilities.

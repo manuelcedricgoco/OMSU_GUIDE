@@ -1,0 +1,22 @@
+{
+  "name": "omsu-guide",
+  "private": true,
+  "description": "OMSU-GUIDE: Academic Program Discovery and Curriculum Information System for Occidental Mindoro State University - Mamburao Campus",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently -n api,web -c blue,green \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "lint": "npm --prefix backend run lint && npm --prefix frontend run lint",
+    "build": "npm --prefix frontend run build",
+    "check:database": "npm --prefix backend run check:database",
+    "check:access": "node supabase/tests/public_access_check.mjs",
+    "check:email": "npm --prefix backend run check:email --",
+    "check:ai": "npm --prefix backend run check:ai"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
